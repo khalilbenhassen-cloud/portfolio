@@ -435,12 +435,16 @@
       <button type="button" class="modal-close" data-close-contact aria-label="Fermer le formulaire">&times;</button>
       <p class="modal-eyebrow">Me contacter</p>
       <h2 id="modal-title" class="modal-title">Échangeons sur votre projet.</h2>
-      <form id="contact-form" class="contact-form">
+      <form id="contact-form" class="contact-form" action="https://formsubmit.co/khalilbenhassen27@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nouveau message depuis le Portfolio — Khalil Benhassen" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <input type="text" name="name" placeholder="Votre nom" required />
         <input type="email" name="email" placeholder="Votre email" required />
         <textarea name="message" placeholder="Parlez-moi de votre projet ou opportunité..." required></textarea>
-        <button type="submit" class="btn-pill btn-pill--accent">
-          <span>Envoyer le message</span>
+        <button type="submit" class="btn-pill btn-pill--accent" id="contact-submit">
+          <span class="btn-label">Envoyer le message</span>
           <span class="btn-icon" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
               <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />

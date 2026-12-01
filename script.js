@@ -210,12 +210,48 @@
   });
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    const submitBtn = document.getElementById('contact-submit');
+    const submitLabel = submitBtn ? submitBtn.querySelector('.btn-label') : null;
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+
       if (statusEl) {
-        statusEl.textContent = 'Merci ! Votre message a bien été enregistré.';
+        statusEl.classList.remove('is-error');
+        statusEl.textContent = 'Envoi en cours...';
       }
-      form.reset();
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Envoi...';
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('https://formsubmit.co/ajax/khalilbenhassen27@gmail.com', {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: formData,
+        });
+
+        const data = await response.json().catch(() => ({}));
+        const ok = response.ok && (data.success === 'true' || data.success === true || !('success' in data));
+
+        if (!ok) {
+          throw new Error(data.message || 'Erreur lors de l’envoi');
+        }
+
+        if (statusEl) {
+          statusEl.classList.remove('is-error');
+          statusEl.textContent = 'Merci ! Votre message a bien été envoyé.';
+        }
+        form.reset();
+      } catch {
+        if (statusEl) {
+          statusEl.classList.add('is-error');
+          statusEl.textContent = "Impossible d'envoyer le message pour le moment. Écrivez-moi directement à khalilbenhassen27@gmail.com.";
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'Envoyer le message';
+      }
     });
   }
 

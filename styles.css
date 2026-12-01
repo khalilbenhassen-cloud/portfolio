@@ -971,6 +971,20 @@ a.contact-detail-item:hover {
   min-height: 1.2em;
 }
 
+.form-status.is-error {
+  color: #fca5a5;
+}
+
+.hp-field {
+  display: none !important;
+}
+
+.contact-form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .hero-main {
