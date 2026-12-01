@@ -1,0 +1,10 @@
+# Unused source / template assets
+Frames/
+*.mp4
+assets/project-jacket.jpg
+assets/project-headphones.jpg
+assets/project-bottle.jpg
+
+# OS junk
+.DS_Store
+Thumbs.db

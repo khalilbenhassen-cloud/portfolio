@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khalil Benhassen — Chef de Projet IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Full-Viewport Scroll Animation Canvas -->
+  <canvas id="frame-canvas" aria-hidden="true"></canvas>
+  <div class="canvas-scrim" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo">Portfolio</a>
+
+      <nav class="nav-right" aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="#home">Accueil</a></li>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#projects">Projets</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button type="button" class="btn-pill btn-pill--light" data-open-contact>
+          <span>Me contacter</span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <!-- Section 1: Accueil (Hero) -->
+    <section id="home" class="hero-section">
+      <div class="container hero-main">
+        <div class="hero-left">
+          <p class="hero-eyebrow">Bonjour, je suis</p>
+          <h1 class="hero-title">Khalil<br />Benhassen</h1>
+          <p class="hero-role">Chef de Projet IT</p>
+        </div>
+
+        <div class="hero-right">
+          <h2 class="hero-quote">Allier gouvernance stratégique<br />et maîtrise technologique.</h2>
+          <p class="hero-desc">
+            Pilotage de projets SI complexes entre enjeux Métier, Assurance, Conseil et IA.
+          </p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="hero-services">
+          <div class="service-item">
+            <span class="service-num">#01</span>
+            <span class="service-label">Gestion de Projet</span>
+          </div>
+          <div class="service-item">
+            <span class="service-num">#02</span>
+            <span class="service-label">Pilotage SI &amp; Produit</span>
+          </div>
+          <div class="service-item">
+            <span class="service-num">#03</span>
+            <span class="service-label">Data, IA &amp; Tech</span>
+          </div>
+          <div class="service-item">
+            <span class="service-num">#04</span>
+            <span class="service-label">Finance &amp; Assurance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Bandeau Organisations -->
+    <section id="brands" class="brands-section reveal" aria-label="Expériences et organisations">
+      <div class="brands-bar">
+        <div class="container brands-grid">
+          <p class="brands-caption">
+            Expériences &amp;<br />Collaborations
+          </p>
+
+          <div class="brands-list">
+            <div class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L20 9V12.5L4 20.5V17Z" fill="currentColor" />
+                <circle cx="7" cy="8" r="3" stroke="currentColor" stroke-width="2" />
+              </svg>
+              <span>EY France</span>
+            </div>
+
+            <div class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L20 7V13C20 17.4 16.6 20.6 12 22C7.4 20.6 4 17.4 4 13V7L12 3Z" stroke="currentColor" stroke-width="2" />
+              </svg>
+              <span>Assurances BIAT</span>
+            </div>
+
+            <div class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" />
+                <rect x="13" y="13" width="7" height="7" rx="1.5" fill="currentColor" />
+                <rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" />
+              </svg>
+              <span>EY Tunisie</span>
+            </div>
+
+            <div class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="9.5" cy="12" r="6" stroke="currentColor" stroke-width="2" />
+                <circle cx="15" cy="12" r="6" fill="currentColor" fill-opacity="0.85" />
+              </svg>
+              <span>Gérance Informatique</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: À propos & Projets Personnels -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-header reveal">
+          <div class="about-left">
+            <p class="section-eyebrow">À propos de moi</p>
+            <h2 class="about-title">
+              Piloter des Projets SI<br />Complexes Avec<br />Impact
+            </h2>
+          </div>
+
+          <div class="about-right">
+            <p class="about-lead">
+              Fort d'une double expérience en cabinet de conseil (EY) et en compagnie d'assurance (BIAT), je coordonne les enjeux Métier et IT tout en développant des projets IA concrets sur GitHub.
+            </p>
+
+            <div class="about-cta-row">
+              <p class="about-cta-label">
+                Un projet SI ou une<br />opportunité à discuter ?
+              </p>
+
+              <button type="button" class="btn-pill btn-pill--accent" data-open-contact>
+                <span>Me contacter</span>
+                <span class="btn-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="projects" class="projects-grid reveal">
+          <article class="project-card">
+            <a
+              href="https://github.com/khalilbenhassen-cloud"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-card-link"
+            >
+              <div class="project-media">
+                <img
+                  src="assets/project-process-architect.jpg"
+                  alt="Interface Process Architect — Modélisation BPMN 2.0 et simulation de processus"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="project-tag">01 / BPMN 2.0 · Agents IA MCP</span>
+                  <span class="project-ext" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="project-name">Process Architect</h3>
+                <p class="project-summary">
+                  Plateforme SaaS de modélisation BPMN 2.0, d'audit et de simulation animée de processus métier avec agents IA collaborateurs pour automatiser règles de gestion et recette.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <a
+              href="https://github.com/khalilbenhassen-cloud"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-card-link"
+            >
+              <div class="project-media">
+                <img
+                  src="assets/project-actuarecette.jpg"
+                  alt="Interface ActuaRecette — Configuration des règles et portefeuilles d'assurance"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="project-tag">02 / Recette UAT · Solvabilité 2</span>
+                  <span class="project-ext" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="project-name">ActuaRecette</h3>
+                <p class="project-summary">
+                  Plateforme SaaS de recette fonctionnelle (UAT) dédiée aux modèles de tarification d'assurance, détectant les écarts de calcul Actuariat/DSI tout en sécurisant les données.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <a
+              href="https://github.com/khalilbenhassen-cloud"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-card-link"
+            >
+              <div class="project-media">
+                <img
+                  src="assets/project-insurehub.jpg"
+                  alt="Interface My InsureHub — Tableau de bord de gestion des contrats d'assurance"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="project-tag">03 / Assurance · Chatbot IA RAG</span>
+                  <span class="project-ext" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="project-name">My InsureHub</h3>
+                <p class="project-summary">
+                  Plateforme web de gestion de contrats d'assurance intégrant un chatbot IA conversationnel (RAG) agissant comme assistant interactif pour les assurés.
+                </p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Parcours Professionnel (Timeline 4 étapes sur l'animation scroll) -->
+    <section id="parcours" class="process-section">
+      <div class="container">
+        <div class="process-wrapper">
+          <h2 class="process-heading reveal">PARCOURS</h2>
+
+          <ol class="process-timeline">
+            <li class="process-step reveal">
+              <span class="process-number" aria-hidden="true">01</span>
+              <div class="process-node">
+                <div class="process-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18" />
+                    <path d="M7 15l4-4 3 3 6-7" />
+                  </svg>
+                </div>
+                <span class="process-connector" aria-hidden="true"></span>
+              </div>
+              <div class="process-copy">
+                <span class="process-period">Juil 2024 – Déc 2024 · EY France</span>
+                <h3 class="process-title">CONSULTANT EN SERVICES FINANCIERS</h3>
+                <p class="process-desc">
+                  Conception d'un outil actuariel sous R, QA/tests fonctionnels et revue des reportings (IAS 19, French/US GAAP).
+                </p>
+              </div>
+            </li>
+
+            <li class="process-step reveal">
+              <span class="process-number" aria-hidden="true">02</span>
+              <div class="process-node">
+                <div class="process-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                    <path d="M2 12h20" />
+                  </svg>
+                </div>
+                <span class="process-connector" aria-hidden="true"></span>
+              </div>
+              <div class="process-copy">
+                <span class="process-period">Juin 2022 – Juin 2024 · Assurances BIAT</span>
+                <h3 class="process-title">CHEF DE PROJET SI ASSURANCE</h3>
+                <p class="process-desc">
+                  Pilotage SI (KPIs, budgets, COPIL), Agile &amp; Jira, coordination MOA/MOE, recette UAT, MEP et conduite du changement.
+                </p>
+              </div>
+            </li>
+
+            <li class="process-step reveal">
+              <span class="process-number" aria-hidden="true">03</span>
+              <div class="process-node">
+                <div class="process-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 12 12 17 22 12" />
+                    <polyline points="2 17 12 22 22 17" />
+                  </svg>
+                </div>
+                <span class="process-connector" aria-hidden="true"></span>
+              </div>
+              <div class="process-copy">
+                <span class="process-period">Juil 2021 – Juin 2022 · EY Tunisie</span>
+                <h3 class="process-title">CONSULTANT BUSINESS ANALYST</h3>
+                <p class="process-desc">
+                  Transformation digitale, déploiement d'outils de reporting financier, engagements sociaux et valorisation IFRS 2.
+                </p>
+              </div>
+            </li>
+
+            <li class="process-step reveal">
+              <span class="process-number" aria-hidden="true">04</span>
+              <div class="process-node">
+                <div class="process-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                    <rect x="9" y="3" width="6" height="4" rx="1" />
+                    <path d="M9 12h6" />
+                    <path d="M9 16h4" />
+                  </svg>
+                </div>
+              </div>
+              <div class="process-copy">
+                <span class="process-period">Mars 2021 – Juin 2021 · Gérance Informatique</span>
+                <h3 class="process-title">CONSULTANT BUSINESS ANALYST</h3>
+                <p class="process-desc">
+                  Dossiers d'avant-vente, cahiers des charges, expression de besoins et coordination technico-commerciale.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Contact (Transparent sur l'animation scroll) -->
+    <footer id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-grid reveal">
+          <!-- Colonne 1 : Titre -->
+          <div class="contact-col contact-col--lead">
+            <h2 class="contact-headline">
+              CONSTRUISONS<br />
+              VOTRE PROJET<br />
+              ENSEMBLE.
+            </h2>
+            <span class="contact-underline" aria-hidden="true"></span>
+          </div>
+
+          <!-- Colonne 2 : Disponibilité & CTA -->
+          <div class="contact-col contact-col--cta">
+            <p class="contact-eyebrow">UN PROJET OU UNE OPPORTUNITÉ ?</p>
+            <p class="contact-availability">
+              Disponible pour des missions de pilotage SI,<br />
+              conseil IT ou opportunités en CDI.
+            </p>
+            <button type="button" class="contact-outline-btn" data-open-contact>
+              <span>ME CONTACTER</span>
+              <svg width="20" height="14" viewBox="0 0 22 14" fill="none" aria-hidden="true">
+                <path d="M1 7H20.5M20.5 7L15 1.5M20.5 7L15 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Colonne 3 : Coordonnées directes -->
+          <div class="contact-col contact-col--info">
+            <ul class="contact-details">
+              <li>
+                <a href="mailto:khalilbenhassen27@gmail.com" class="contact-detail-item">
+                  <span class="contact-detail-icon contact-detail-icon--accent" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <polyline points="3 7 12 13 21 7" />
+                    </svg>
+                  </span>
+                  <span>khalilbenhassen27@gmail.com</span>
+                </a>
+              </li>
+              <li>
+                <a href="tel:+33650932623" class="contact-detail-item">
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </span>
+                  <span>+33 6 50 93 26 23</span>
+                </a>
+              </li>
+              <li>
+                <div class="contact-detail-item">
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <span>Île-de-France, France</span>
+                </div>
+              </li>
+              <li class="contact-socials">
+                <a
+                  href="https://www.linkedin.com/in/khalilbenhassen"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-link"
+                >
+                  LinkedIn ↗
+                </a>
+                <a
+                  href="https://github.com/khalilbenhassen-cloud"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-link"
+                >
+                  GitHub ↗
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modale de Contact -->
+  <div id="contact-modal" class="contact-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-contact aria-label="Fermer le formulaire">&times;</button>
+      <p class="modal-eyebrow">Me contacter</p>
+      <h2 id="modal-title" class="modal-title">Échangeons sur votre projet.</h2>
+      <form id="contact-form" class="contact-form">
+        <input type="text" name="name" placeholder="Votre nom" required />
+        <input type="email" name="email" placeholder="Votre email" required />
+        <textarea name="message" placeholder="Parlez-moi de votre projet ou opportunité..." required></textarea>
+        <button type="submit" class="btn-pill btn-pill--accent">
+          <span>Envoyer le message</span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
