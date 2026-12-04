@@ -1122,7 +1122,6 @@ a.footer-contact-item:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 28px;
-  margin-bottom: clamp(26px, 3.5vw, 40px);
 }
 
 .footer-social-link {
