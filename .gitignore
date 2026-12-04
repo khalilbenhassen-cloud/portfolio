@@ -1,9 +1,15 @@
-# Unused source / template assets
+# Local working folders & V1 legacy assets
+V2/
 Frames/
+Frames_HQ/
+Thumbnail.png
 *.mp4
 assets/project-jacket.jpg
 assets/project-headphones.jpg
 assets/project-bottle.jpg
+assets/project-actuarecette.jpg
+assets/project-insurehub.jpg
+assets/project-process-architect.jpg
 
 # OS junk
 .DS_Store
