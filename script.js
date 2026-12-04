@@ -12,10 +12,10 @@
   "use strict";
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ASSET_VER = "7";
+  const ASSET_VER = "9";
 
   /* ------------------------------------------------------------------------
-     1. GLOBAL CURSOR SPOTLIGHT (Smooth Spring Follow + Hide over Light Sheets)
+     1. GLOBAL CURSOR SPOTLIGHT (Mouse + Mobile Touch Follow + Hide over Light)
      ------------------------------------------------------------------------ */
   const spotlight = document.getElementById("cursor-spotlight");
   const lightSheets = Array.from(document.querySelectorAll(".light-sheet"));
@@ -25,6 +25,21 @@
   let currentX = targetX;
   let currentY = targetY;
   let hasPointerMoved = false;
+
+  const moveSpotlightTo = (clientX, clientY) => {
+    if (!spotlight || prefersReducedMotion) return;
+    targetX = clientX;
+    targetY = clientY;
+    if (!hasPointerMoved) {
+      hasPointerMoved = true;
+      spotlight.classList.add("is-visible");
+    }
+    const overAnyLight = lightSheets.some((sheet) => {
+      const r = sheet.getBoundingClientRect();
+      return clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom;
+    });
+    spotlight.classList.toggle("is-hidden-over-light", overAnyLight);
+  };
 
   if (spotlight && !prefersReducedMotion) {
     const updateSpotlight = () => {
@@ -39,22 +54,27 @@
     window.addEventListener(
       "pointermove",
       (e) => {
-        targetX = e.clientX;
-        targetY = e.clientY;
-        if (!hasPointerMoved) {
-          hasPointerMoved = true;
-          spotlight.classList.add("is-visible");
+        moveSpotlightTo(e.clientX, e.clientY);
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches && e.touches[0]) {
+          moveSpotlightTo(e.touches[0].clientX, e.touches[0].clientY);
         }
-        const overAnyLight = lightSheets.some((sheet) => {
-          const r = sheet.getBoundingClientRect();
-          return (
-            e.clientX >= r.left &&
-            e.clientX <= r.right &&
-            e.clientY >= r.top &&
-            e.clientY <= r.bottom
-          );
-        });
-        spotlight.classList.toggle("is-hidden-over-light", overAnyLight);
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches && e.touches[0]) {
+          moveSpotlightTo(e.touches[0].clientX, e.touches[0].clientY);
+        }
       },
       { passive: true }
     );
@@ -613,11 +633,41 @@
       resolveAvatarState();
     };
 
+    let touchGazeResetTimer = null;
+
     window.addEventListener(
       "pointermove",
       (e) => {
-        if (isDragging || e.pointerType === "touch") return;
+        if (isDragging) return;
         updateGazeFromCoords(e.clientX, e.clientY);
+      },
+      { passive: true }
+    );
+
+    // Mobile Touch Eye-Tracking: eyes immediately follow tap/drag anywhere on screen!
+    const handleTouchGaze = (e) => {
+      if (isDragging || !e.touches || !e.touches[0]) return;
+      const t = e.touches[0];
+      if (touchGazeResetTimer) {
+        clearTimeout(touchGazeResetTimer);
+        touchGazeResetTimer = null;
+      }
+      updateGazeFromCoords(t.clientX, t.clientY);
+    };
+
+    window.addEventListener("touchstart", handleTouchGaze, { passive: true });
+    window.addEventListener("touchmove", handleTouchGaze, { passive: true });
+    window.addEventListener(
+      "touchend",
+      () => {
+        if (isDragging) return;
+        if (touchGazeResetTimer) clearTimeout(touchGazeResetTimer);
+        touchGazeResetTimer = setTimeout(() => {
+          if (!isDragging && !lockedReaction) {
+            gazeState = "neutral";
+            resolveAvatarState();
+          }
+        }, 1600);
       },
       { passive: true }
     );
@@ -846,14 +896,15 @@
   const updateScrubRows = () => {
     if (!scrubLists.length || prefersReducedMotion) return;
     const vh = window.innerHeight;
-    const isMobile = window.innerWidth <= 600;
+    const isMobile = window.innerWidth <= 768;
+    // Wide scroll window (98% -> 36% of viewport) so 3-4 cascading rows visibly glide simultaneously
     const enterY = vh * 0.98;
-    const focusY = vh * 0.56;
+    const focusY = vh * 0.36;
 
     // Odd rows (01, 03, 05) enter shifted LEFT and slide RIGHT;
     // Even rows (02, 04, 06) enter shifted RIGHT and slide LEFT (exact Video 2 motion!)
-    const leftOffset = isMobile ? -26 : -64;
-    const rightOffset = isMobile ? 34 : 84;
+    const leftOffset = isMobile ? -40 : -92;
+    const rightOffset = isMobile ? 48 : 112;
 
     scrubLists.forEach((list) => {
       const rows = Array.from(list.querySelectorAll(".scroll-scrub-row"));
@@ -862,13 +913,13 @@
         const rect = row.getBoundingClientRect();
         const rawT = (enterY - rect.top) / Math.max(1, enterY - focusY);
         const t = Math.max(0, Math.min(1, rawT));
-        const eased = 1 - Math.pow(1 - t, 3);
+        const eased = 1 - Math.pow(1 - t, 2.2);
 
         const startX = i % 2 === 0 ? leftOffset : rightOffset;
         const tx = (1 - eased) * startX;
-        const ty = (1 - eased) * 26;
+        const ty = (1 - eased) * 24;
         const opacity = 0.14 + 0.86 * eased;
-        const scale = 0.96 + 0.04 * eased;
+        const scale = 0.955 + 0.045 * eased;
 
         row.style.opacity = opacity.toFixed(3);
         row.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
